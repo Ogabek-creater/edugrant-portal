@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog — EduGrant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Edu<span>Grant</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="opportunities.html" class="active">Katalog</a>
+        <a href="dashboard.html">Kabinet</a>
+        <a href="admin.html" style="display:none;">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-header">
+      <h2>Stipendiyalar, olimpiadalar va grantlar katalogi</h2>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="search-input" placeholder="Nomi yoki kalit so‘z bo‘yicha qidirish..." />
+      <select id="category-select">
+        <option value="all">Barcha yo‘nalishlar</option>
+        <option value="stipendiya">Stipendiyalar</option>
+        <option value="olimpiada">Olimpiadalar</option>
+        <option value="grant">Grantlar</option>
+      </select>
+    </div>
+
+    <div id="opportunities-list" class="grid-3"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © 2026 EduGrant — Talabalar uchun stipendiyalar, olimpiadalar va grantlar portali
+    </div>
+  </footer>
+
+  <script type="module" src="js/opportunities.js"></script>
+</body>
+</html>

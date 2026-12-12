@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaxsiy kabinet — EduGrant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Edu<span>Grant</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="opportunities.html">Katalog</a>
+        <a href="dashboard.html" class="active">Kabinet</a>
+        <a href="admin.html" style="display:none;">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <section id="auth-section" style="max-width: 460px; margin: 0 auto;">
+      <div class="card">
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="tab-login" class="btn btn-primary" style="flex:1;">Kirish</button>
+          <button type="button" id="tab-register" class="btn btn-outline" style="flex:1;">Ro‘yxatdan o‘tish</button>
+        </div>
+
+        <form id="login-form" style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label for="login-email" style="display:block; font-weight:600; margin-bottom:4px;">Email</label>
+            <input type="email" id="login-email" required placeholder="talaba@example.com"
+              style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+          <div>
+            <label for="login-password" style="display:block; font-weight:600; margin-bottom:4px;">Parol</label>
+            <input type="password" id="login-password" required placeholder="Kamida 6 ta belgi"
+              style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+          <button type="submit" class="btn btn-primary">Tizimga kirish</button>
+        </form>
+
+        <form id="register-form" style="display:none; flex-direction:column; gap:12px;">
+          <div>
+            <label for="reg-name" style="display:block; font-weight:600; margin-bottom:4px;">F.I.Sh.</label>
+            <input type="text" id="reg-name" required placeholder="Ism Familiya"
+              style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+          <div>
+            <label for="reg-email" style="display:block; font-weight:600; margin-bottom:4px;">Email</label>
+            <input type="email" id="reg-email" required placeholder="talaba@example.com"
+              style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+          <div>
+            <label for="reg-password" style="display:block; font-weight:600; margin-bottom:4px;">Parol</label>
+            <input type="password" id="reg-password" minlength="6" required placeholder="Kamida 6 ta belgi"
+              style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+          <button type="submit" class="btn btn-primary">Ro‘yxatdan o‘tish</button>
+        </form>
+
+        <p id="auth-message" style="font-size:0.9rem; font-weight:600;"></p>
+      </div>
+    </section>
+
+    <section id="cabinet-section" style="display:none; flex-direction:column; gap:32px;">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:0;">
+          <div>
+            <h2 id="user-greeting">Xush kelibsiz!</h2>
+            <p id="user-meta" style="color:var(--muted); font-size:0.92rem;"></p>
+          </div>
+          <button type="button" id="logout-btn" class="btn btn-outline">Chiqish</button>
+        </div>
+
+        <form id="profile-form" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-top:12px;">
+          <div>
+            <label for="prof-name" style="display:block; font-weight:600; margin-bottom:4px;">F.I.Sh.</label>
+            <input type="text" id="prof-name" required
+              style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+          <div>
+            <label for="prof-university" style="display:block; font-weight:600; margin-bottom:4px;">OTM (Universitet)</label>
+            <input type="text" id="prof-university" placeholder="Masalan: TATU / NamDU"
+              style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+          <div>
+            <label for="prof-course" style="display:block; font-weight:600; margin-bottom:4px;">Kurs</label>
+            <input type="number" id="prof-course" min="1" max="6" placeholder="1-6"
+              style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">Profilni saqlash</button>
+          </div>
+        </form>
+        <p id="profile-message" style="font-size:0.9rem; font-weight:600;"></p>
+      </div>
+
+      <div>
+        <div class="section-header">
+          <h2>Yuborilgan arizalarim</h2>
+        </div>
+        <div id="my-applications" class="grid-3"></div>
+      </div>
+
+      <div>
+        <div class="section-header">
+          <h2>Saqlangan imkoniyatlar</h2>
+        </div>
+        <div id="my-bookmarks" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © 2026 EduGrant — Talabalar uchun stipendiyalar, olimpiadalar va grantlar portali
+    </div>
+  </footer>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

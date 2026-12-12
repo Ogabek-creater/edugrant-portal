@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin paneli — EduGrant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Edu<span>Grant</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="opportunities.html">Katalog</a>
+        <a href="dashboard.html">Kabinet</a>
+        <a href="admin.html" class="active" style="display:none;">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div id="admin-guard" class="card" style="max-width: 520px; margin: 0 auto;">
+      <p>Ruxsat tekshirilmoqda...</p>
+    </div>
+
+    <div id="admin-panel" style="display: none; flex-direction: column; gap: 36px;">
+      <section class="card">
+        <h2>Yangi stipendiya, olimpiada yoki grant qo‘shish</h2>
+        <form id="create-opp-form" style="display: flex; flex-direction: column; gap: 14px; margin-top: 8px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+            <div>
+              <label for="opp-title" style="display:block; font-weight:600; margin-bottom:4px;">Sarlavha *</label>
+              <input type="text" id="opp-title" required placeholder="Masalan: Yosh dasturchilar granti"
+                style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px;" />
+            </div>
+
+            <div>
+              <label for="opp-category" style="display:block; font-weight:600; margin-bottom:4px;">Yo‘nalish *</label>
+              <select id="opp-category" required
+                style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:#fff;">
+                <option value="stipendiya">Stipendiya</option>
+                <option value="olimpiada">Olimpiada</option>
+                <option value="grant">Grant</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="opp-deadline" style="display:block; font-weight:600; margin-bottom:4px;">Oxirgi muddat *</label>
+              <input type="date" id="opp-deadline" required
+                style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px;" />
+            </div>
+
+            <div>
+              <label for="opp-benefit" style="display:block; font-weight:600; margin-bottom:4px;">Mukofot / Imtiyoz</label>
+              <input type="text" id="opp-benefit" placeholder="Masalan: 30 mln so‘m yoki oylik to‘lov"
+                style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px;" />
+            </div>
+          </div>
+
+          <div>
+            <label for="opp-short" style="display:block; font-weight:600; margin-bottom:4px;">Qisqacha tavsif (kartochka uchun) *</label>
+            <input type="text" id="opp-short" required placeholder="1–2 jumlada asosiy mazmuni"
+              style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+
+          <div>
+            <label for="opp-desc" style="display:block; font-weight:600; margin-bottom:4px;">To‘liq tavsif *</label>
+            <textarea id="opp-desc" rows="3" required placeholder="Dastur maqsadi, bosqichlari va shartlari..."
+              style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-family:inherit;"></textarea>
+          </div>
+
+          <div>
+            <label for="opp-req" style="display:block; font-weight:600; margin-bottom:4px;">Talablar va hujjatlar</label>
+            <textarea id="opp-req" rows="2" placeholder="GPA, sertifikatlar, motivatsion xat va h.k."
+              style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-family:inherit;"></textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary">E’lonni joylash</button>
+          </div>
+        </form>
+        <p id="create-message" style="font-weight: 600; font-size: 0.92rem;"></p>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>Kelgan arizalar boshqaruvi</h2>
+        </div>
+        <div id="admin-applications" class="grid-3"></div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>Mavjud imkoniyatlar ro‘yxati</h2>
+        </div>
+        <div id="admin-opportunities" class="grid-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © 2026 EduGrant — Talabalar uchun stipendiyalar, olimpiadalar va grantlar portali
+    </div>
+  </footer>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

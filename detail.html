@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batafsil — EduGrant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Edu<span>Grant</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="opportunities.html">Katalog</a>
+        <a href="dashboard.html">Kabinet</a>
+        <a href="admin.html" style="display:none;">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div style="margin-bottom: 20px;">
+      <a href="opportunities.html" class="btn btn-outline">← Katalogga qaytish</a>
+    </div>
+
+    <div id="detail-content" class="card" style="gap: 18px;">
+      <p>Ma’lumot yuklanmoqda...</p>
+    </div>
+
+    <section id="application-section" class="card" style="margin-top: 24px; display: none;">
+      <h3>Ariza topshirish</h3>
+      <p id="auth-hint" style="color: var(--muted); font-size: 0.92rem;"></p>
+
+      <form id="application-form" style="display: flex; flex-direction: column; gap: 14px; margin-top: 6px;">
+        <div>
+          <label for="contact-info" style="display:block; font-weight:600; margin-bottom:6px;">
+            Bog‘lanish ma’lumoti (telefon yoki Telegram)
+          </label>
+          <input
+            type="text"
+            id="contact-info"
+            required
+            placeholder="+998 90 123 45 67 yoki @username"
+            style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:8px; font-size:0.95rem;"
+          />
+        </div>
+
+        <div>
+          <label for="motivation" style="display:block; font-weight:600; margin-bottom:6px;">
+            Motivatsion xat / Nima uchun aynan siz tanlanishingiz kerak?
+          </label>
+          <textarea
+            id="motivation"
+            rows="4"
+            required
+            placeholder="Yutuqlaringiz, maqsadingiz va dasturga qiziqishingiz haqida qisqacha yozing..."
+            style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:8px; font-size:0.95rem; font-family:inherit;"
+          ></textarea>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Ariza yuborish</button>
+          <button type="button" id="bookmark-btn" class="btn btn-outline">Saqlash</button>
+        </div>
+      </form>
+
+      <p id="form-message" style="margin-top: 8px; font-weight: 600;"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © 2026 EduGrant — Talabalar uchun stipendiyalar, olimpiadalar va grantlar portali
+    </div>
+  </footer>
+
+  <script type="module" src="js/detail.js"></script>
+</body>
+</html>

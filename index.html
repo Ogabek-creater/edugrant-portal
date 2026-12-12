@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduGrant — Talabalar uchun stipendiyalar, olimpiadalar va grantlar portali</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Edu<span>Grant</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Bosh sahifa</a>
+        <a href="opportunities.html">Katalog</a>
+        <a href="dashboard.html">Kabinet</a>
+        <a href="admin.html" style="display:none;">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Talabalar uchun stipendiyalar, olimpiadalar va grantlar yagona portali</h1>
+      <p>
+        Respublika va xalqaro miqyosdagi ta’lim dasturlarini bir joyda toping, muddatlarni kuzating va onlayn ariza topshiring.
+      </p>
+      <div class="hero-actions">
+        <a href="opportunities.html" class="btn btn-white">Barcha imkoniyatlarni ko‘rish</a>
+        <a href="dashboard.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.45);">Shaxsiy kabinet</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section">
+    <div class="section-header">
+      <h2>Yo‘nalishlar bo‘yicha tezkor o‘tish</h2>
+    </div>
+    <div class="grid-3" style="margin-bottom: 48px;">
+      <div class="card">
+        <div>
+          <span class="badge badge-stipendiya">Stipendiyalar</span>
+          <h3 style="margin-top: 10px;">Davlat va nomdor stipendiyalar</h3>
+          <p style="margin-top: 6px;">Iqtidorli talabalar uchun oylik va bir martalik rag‘batlantiruvchi stipendiyalar.</p>
+        </div>
+        <a href="opportunities.html?category=stipendiya" class="btn btn-outline">Ko‘rish →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge badge-olimpiada">Olimpiadalar</span>
+          <h3 style="margin-top: 10px;">Fan va IT olimpiadalari</h3>
+          <p style="margin-top: 6px;">Matematika, dasturlash, muhandislik va xorijiy tillar bo‘yicha musobaqalar.</p>
+        </div>
+        <a href="opportunities.html?category=olimpiada" class="btn btn-outline">Ko‘rish →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge badge-grant">Grantlar</span>
+          <h3 style="margin-top: 10px;">Ta’lim va loyiha grantlari</h3>
+          <p style="margin-top: 6px;">Startap, ilmiy tadqiqot va akademik almashinuv dasturlari uchun moliyaviy grantlar.</p>
+        </div>
+        <a href="opportunities.html?category=grant" class="btn btn-outline">Ko‘rish →</a>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>So‘nggi e’lon qilingan imkoniyatlar</h2>
+      <a href="opportunities.html" class="btn btn-primary">Barchasi →</a>
+    </div>
+    <div id="featured-list" class="grid-3"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © 2026 EduGrant — Talabalar uchun stipendiyalar, olimpiadalar va grantlar portali
+    </div>
+  </footer>
+
+  <script type="module" src="js/opportunities.js"></script>
+</body>
+</html>
