@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuzilma va Mazmun — EduGrant</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .doc-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sidebar h4 {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+    .sidebar a:hover {
+      background: #eff6ff;
+      color: var(--primary);
+    }
+    @media (max-width: 768px) {
+      .doc-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Edu<span>Grant</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="opportunities.html">Katalog</a>
+        <a href="about.html" class="active">Tuzilma va mazmun</a>
+        <a href="dashboard.html">Kabinet</a>
+        <a href="admin.html" style="display:none;">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section doc-layout">
+    <!-- Yon Sidebar menyu -->
+    <aside class="sidebar">
+      <h4>Loyiha bo‘limlari</h4>
+      <a href="#mazmun">1. Portal mazmuni va maqsadi</a>
+      <a href="#tuzilma">2. Tizim va fayllar tuzilmasi</a>
+      <a href="#baza">3. Ma’lumotlar bazasi (PostgreSQL)</a>
+      <a href="#rollar">4. Foydalanuvchi rollari</a>
+    </aside>
+
+    <!-- Asosiy kontent -->
+    <div style="display:flex; flex-direction:column; gap:24px;">
+      <section id="mazmun" class="card">
+        <h2>1. Portal mazmuni va maqsadi</h2>
+        <p style="color:var(--muted); margin-top:8px;">
+          <strong>EduGrant</strong> — oliy ta’lim muassasalari talabalari uchun respublika va xalqaro stipendiyalar, fan hamda IT olimpiadalari, shuningdek ta’lim va startap grantlarini yagona platformada jamlovchi veb-portal.
+        </p>
+        <ul style="margin-top:10px; padding-left:20px; color:var(--text); line-height:1.7;">
+          <li>Barcha dolzarb stipendiyalar, olimpiadalar va grantlarni bitta katalogda ko‘rish va izlash;</li>
+          <li>Ariza topshirish muddatlarini avtomatik nazorat qilish;</li>
+          <li>Talabaning shaxsiy kabineti orqali onlayn ariza yuborish va holatini kuzatish;</li>
+          <li>Administrator paneli orqali e’lonlar va arizalarni markazlashgan boshqarish.</li>
+        </ul>
+      </section>
+
+      <section id="tuzilma" class="card">
+        <h2>2. Tizim va fayllar tuzilmasi</h2>
+        <p style="color:var(--muted); margin-top:8px;">
+          Loyiha <strong>Client–Server (BaaS)</strong> arxitekturasi asosida qurilgan: Frontend qismi HTML5, CSS3 va modulli Vanilla JavaScript’da, Backend qismi esa Supabase (PostgreSQL + Auth + RLS) bazasida ishlaydi.
+        </p>
+        <pre style="background:#f8fafc; padding:14px; border-radius:8px; border:1px solid var(--border); margin-top:10px; overflow-x:auto; font-size:0.88rem;">edugrant-portal/
+├── index.html          # Bosh sahifa va yo‘nalishlar
+├── opportunities.html  # Qidiruv va filtrli katalog
+├── detail.html         # Batafsil sahifa va ariza formasi
+├── dashboard.html      # Talaba kabineti va autentifikatsiya
+├── admin.html          # Administrator boshqaruv paneli
+├── about.html          # Tizim tuzilmasi va mazmuni
+├── css/style.css       # Dizayn va moslashuvchan uslublar
+├── js/                 # Supabase mijoz va biznes-mantiq modullari
+└── supabase/schema.sql # PostgreSQL jadvallari va RLS siyosati</pre>
+      </section>
+
+      <section id="baza" class="card">
+        <h2>3. Ma’lumotlar bazasi tuzilmasi</h2>
+        <ul style="margin-top:8px; padding-left:20px; line-height:1.7;">
+          <li><strong>profiles</strong> — foydalanuvchi profili (F.I.Sh., OTM, kurs, rol: <code>student</code> / <code>admin</code>).</li>
+          <li><strong>opportunities</strong> — stipendiyalar, olimpiadalar va grantlar katalogi.</li>
+          <li><strong>applications</strong> — talabalar yuborgan arizalar va ularning holati (<code>pending</code>, <code>approved</code>, <code>rejected</code>).</li>
+          <li><strong>bookmarks</strong> — talaba saqlab qo‘ygan sevimli dasturlar ro‘yxati.</li>
+        </ul>
+      </section>
+
+      <section id="rollar" class="card">
+        <h2>4. Foydalanuvchi rollari va xavfsizlik</h2>
+        <p style="color:var(--muted); margin-top:8px;">
+          Ma’lumotlar xavfsizligi PostgreSQL <strong>Row Level Security (RLS)</strong> qoidalari bilan himoyalangan: har bir talaba faqat o‘z profili, arizalari va saqlangan dasturlarini boshqaradi, administrator esa barcha e’lonlar va arizalar holatini ko‘rib tasdiqlaydi.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © 2026 EduGrant — Talabalar uchun stipendiyalar, olimpiadalar va grantlar portali
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from "./js/ui.js";
+    await initNavbar();
+  </script>
+</body>
+</html>
