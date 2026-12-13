@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xizmatlar va Aloqa — EduGrant</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    table.edu-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    table.edu-table th,
+    table.edu-table td {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    table.edu-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    table.edu-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo" style="display:flex; align-items:center; gap:8px;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+        <span>Edu<span>Grant</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="opportunities.html">Katalog</a>
+        <a href="about.html">Biz haqimizda</a>
+        <a href="contact.html" class="active">Xizmatlar va Aloqa</a>
+        <a href="dashboard.html">Kabinet</a>
+        <a href="admin.html" style="display:none;">Admin</a>
+        <a href="about.html">Biz haqimizda</a>
+        <a href="contact.html">Xizmatlar va Aloqa</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section" style="display:flex; flex-direction:column; gap:36px;">
+    <!-- Xizmatlar bo'limi -->
+    <section>
+      <div class="section-header">
+        <h2>Portal xizmatlari</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <span class="badge badge-stipendiya">Talabalar uchun</span>
+            <h3 style="margin-top:10px;">1. Yagona qidiruv va saralash</h3>
+            <p style="margin-top:6px;">Respublika va xalqaro stipendiyalar, olimpiadalar hamda grantlarni yo‘nalish va kalit so‘z bo‘yicha tezkor topish xizmati.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge badge-olimpiada">Onlayn ariza</span>
+            <h3 style="margin-top:10px;">2. Elektron ariza va status nazorati</h3>
+            <p style="margin-top:6px;">Hujjat topshirish muddatini avtomatik tekshirish, onlayn ariza yuborish va shaxsiy kabinetdan holatni real vaqtda kuzatish.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge badge-grant">Tashkilotlar uchun</span>
+            <h3 style="margin-top:10px;">3. Tanlov va grant e’lonlarini joylashtirish</h3>
+            <p style="margin-top:6px;">OTMlar, jamg‘armalar va IT-kompaniyalar o‘z stipendiya va olimpiadalarini platforma orqali talabalarga yetkazishi mumkin.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Taqqoslash jadvali -->
+    <section class="card">
+      <h2>Dastur yo‘nalishlari taqqoslash jadvali</h2>
+      <p style="color:var(--muted); margin-top:4px;">Talabalar o‘ziga mos dasturni tanlashi uchun asosiy mezonlar jadvali:</p>
+      <div class="table-wrap">
+        <table class="edu-table">
+          <thead>
+            <tr>
+              <th>Yo‘nalish turi</th>
+              <th>Kimlar uchun</th>
+              <th>Asosiy talablar</th>
+              <th>Moliyaviy / akademik imtiyoz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stipendiyalar</strong></td>
+              <td>Bakalavr va magistratura talabalari</td>
+              <td>Yuqori GPA (4.5+), ilmiy maqola va tavsiyanoma</td>
+              <td>Oylik qo‘shimcha stipendiya va sertifikat</td>
+            </tr>
+            <tr>
+              <td><strong>Olimpiadalar</strong></td>
+              <td>Fan va IT yo‘nalishidagi iqtidorli talabalar</td>
+              <td>Ro‘yxatdan o‘tish va saralash bosqichidan o‘tish</td>
+              <td>Pul mukofotlari, magistraturaga imtiyoz</td>
+            </tr>
+            <tr>
+              <td><strong>Grantlar</strong></td>
+              <td>Startap va tadqiqot loyihasi bor talabalar</td>
+              <td>Loyiha taqdimoti, motivatsion xat, jamoa tarkibi</td>
+              <td>Loyihani moliyalashtirish va xorijiy stajirovka</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Aloqa sahifasi qismi -->
+    <section style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
+      <div class="card">
+        <h2>Aloqa ma’lumotlari</h2>
+        <p style="color:var(--muted); margin-top:6px;">
+          Savollar, takliflar yoki yangi grant e’lonlarini joylashtirish bo‘yicha biz bilan bog‘laning:
+        </p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+          <li><strong>Manzil:</strong> Namangan shahri, O‘zbekiston</li>
+          <li><strong>Telefon:</strong> +998 (90) 123-45-67</li>
+          <li><strong>Email:</strong> info@edugrant.uz</li>
+          <li><strong>Telegram:</strong> @edugrant_support</li>
+          <li><strong>Ish vaqti:</strong> Dushanba – Shanba, 09:00 – 18:00</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Xabar yuborish</h2>
+        <form id="contact-form" style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+          <div>
+            <label for="c-name" style="display:block; font-weight:600; margin-bottom:4px;">Ismingiz *</label>
+            <input type="text" id="c-name" required placeholder="Ism Familiya"
+              style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+          <div>
+            <label for="c-email" style="display:block; font-weight:600; margin-bottom:4px;">Email yoki Telegram *</label>
+            <input type="text" id="c-email" required placeholder="talaba@example.com yoki @username"
+              style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+          <div>
+            <label for="c-msg" style="display:block; font-weight:600; margin-bottom:4px;">Murojaat matni *</label>
+            <textarea id="c-msg" rows="3" required placeholder="Savolingiz yoki taklifingizni yozing..."
+              style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-family:inherit;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Xabarni yuborish</button>
+        </form>
+        <p id="contact-status" style="font-weight:600; margin-top:8px; font-size:0.9rem;"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © 2026 EduGrant — Talabalar uchun stipendiyalar, olimpiadalar va grantlar portali
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from "./js/ui.js";
+    await initNavbar();
+
+    const contactForm = document.getElementById("contact-form");
+    const contactStatus = document.getElementById("contact-status");
+
+    contactForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      contactStatus.style.color = "#15803d";
+      contactStatus.textContent = "Murojaatingiz qabul qilindi! Tez orada siz bilan bog‘lanamiz.";
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
