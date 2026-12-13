@@ -1,0 +1,362 @@
+﻿:root {
+  --sidebar-width: 260px;
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e8edf5;
+  --sidebar-text: #475569;
+  --sidebar-active: #eff6ff;
+  --sidebar-primary: #2563eb;
+}
+
+body {
+  background: #f5f7fb;
+}
+
+.eg-layout {
+  min-height: 100vh;
+  display: flex;
+}
+
+.eg-sidebar {
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);
+  min-height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  padding: 25px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.eg-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 9px 25px;
+  border-bottom: 1px solid var(--sidebar-border);
+}
+
+.eg-brand-icon {
+  width: 42px;
+  height: 42px;
+  background: #eaf1ff;
+  color: #2563eb;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.eg-brand strong {
+  display: block;
+  font-size: 20px;
+  color: #172554;
+}
+
+.eg-brand small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.eg-nav-group {
+  margin-top: 25px;
+}
+
+.eg-nav-title {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  padding: 0 11px;
+  margin-bottom: 10px;
+}
+
+.eg-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  margin: 3px 0;
+  color: var(--sidebar-text);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+  text-decoration: none;
+}
+
+.eg-nav-link:hover,
+.eg-nav-link.active {
+  color: var(--sidebar-primary);
+  background: var(--sidebar-active);
+}
+
+.eg-nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.eg-user-box {
+  margin-top: 30px;
+  padding: 13px;
+  background: #f8fafc;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 12px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.eg-user-box strong {
+  display: block;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.eg-user-box span {
+  color: #64748b;
+}
+
+.eg-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.eg-main > .navbar {
+  position: relative;
+}
+
+.eg-menu-toggle {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1100;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.eg-sidebar-overlay {
+  display: none;
+}
+
+.eg-logout {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+@media(max-width: 850px) {
+  .eg-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-105%);
+    transition: transform .25s ease;
+    box-shadow: 10px 0 35px rgba(15,23,42,.08);
+  }
+
+  .eg-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .eg-menu-toggle {
+    display: block;
+  }
+
+  .eg-sidebar-overlay.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.4);
+    z-index: 900;
+  }
+
+  .eg-main > .navbar .container {
+    padding-left: 65px;
+  }
+}
+
+@media(min-width: 851px) {
+  .eg-sidebar {
+    transform: none !important;
+  }
+}
+
+/* COLLAPSIBLE SIDEBAR */
+.eg-sidebar {
+  transition: width .25s ease, flex-basis .25s ease;
+}
+
+.eg-collapse-btn {
+  width: 100%;
+  margin: 14px 0 5px;
+  padding: 10px;
+  border: 1px solid #e8edf5;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: .2s;
+}
+
+.eg-collapse-btn:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.eg-collapse-icon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+@media(min-width: 851px) {
+  .eg-layout.eg-collapsed {
+    --sidebar-width: 78px;
+  }
+
+  .eg-layout.eg-collapsed .eg-sidebar {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .eg-layout.eg-collapsed .eg-brand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .eg-layout.eg-collapsed .eg-brand > div:last-child {
+    display: none;
+  }
+
+  .eg-layout.eg-collapsed .eg-nav-title {
+    display: none;
+  }
+
+  .eg-layout.eg-collapsed .eg-nav-link {
+    justify-content: center;
+    padding: 12px 5px;
+  }
+
+  .eg-layout.eg-collapsed .eg-nav-link > span:not(.eg-nav-icon) {
+    display: none;
+  }
+
+  .eg-layout.eg-collapsed .eg-nav-icon {
+    width: auto;
+    font-size: 19px;
+  }
+
+  .eg-layout.eg-collapsed .eg-user-box {
+    display: none;
+  }
+
+  .eg-layout.eg-collapsed .eg-collapse-btn {
+    padding: 10px 4px;
+  }
+
+  .eg-layout.eg-collapsed .eg-collapse-text {
+    display: none;
+  }
+}
+
+/* COLLAPSIBLE SIDEBAR */
+.eg-sidebar {
+  transition: width .25s ease, flex-basis .25s ease;
+}
+
+.eg-collapse-btn {
+  width: 100%;
+  margin: 14px 0 5px;
+  padding: 10px;
+  border: 1px solid #e8edf5;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: .2s;
+}
+
+.eg-collapse-btn:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.eg-collapse-icon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+@media(min-width: 851px) {
+  .eg-layout.eg-collapsed {
+    --sidebar-width: 78px;
+  }
+
+  .eg-layout.eg-collapsed .eg-sidebar {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .eg-layout.eg-collapsed .eg-brand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .eg-layout.eg-collapsed .eg-brand > div:last-child {
+    display: none;
+  }
+
+  .eg-layout.eg-collapsed .eg-nav-title {
+    display: none;
+  }
+
+  .eg-layout.eg-collapsed .eg-nav-link {
+    justify-content: center;
+    padding: 12px 5px;
+  }
+
+  .eg-layout.eg-collapsed .eg-nav-link > span:not(.eg-nav-icon) {
+    display: none;
+  }
+
+  .eg-layout.eg-collapsed .eg-nav-icon {
+    width: auto;
+    font-size: 19px;
+  }
+
+  .eg-layout.eg-collapsed .eg-user-box {
+    display: none;
+  }
+
+  .eg-layout.eg-collapsed .eg-collapse-btn {
+    padding: 10px 4px;
+  }
+
+  .eg-layout.eg-collapsed .eg-collapse-text {
+    display: none;
+  }
+}
